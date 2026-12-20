@@ -8,7 +8,7 @@ const S = {
     nome: 'Sites e landing pages',
     titulo: 'Seu site profissional no ar em até 72 horas.',
     lead: 'Landing pages e sites rápidos, com a cara da sua marca, feitos para aparecer no Google e transformar visita em conversa no WhatsApp.',
-    preco: 'a partir de R$ 800', prazo: '48 a 72 horas',
+    preco: 'a partir de R$ 800', prazo: '48 a 72 horas', dev: 'Landing page em até 72 horas',
     antes: ['Sua empresa só existe no Instagram e depende do algoritmo.', 'Quem procura no Google encontra o concorrente.', 'O cliente não acha preço, endereço nem como falar com você.'],
     depois: ['Um endereço próprio e profissional, com a cara da sua marca.', 'Uma página preparada para aparecer no Google.', 'Um botão de WhatsApp a um toque, em qualquer parte do site.'],
     planos: [
@@ -33,6 +33,7 @@ const S = {
     nome: 'SEO e Google',
     titulo: 'Apareça no Google quando o cliente procurar o que você vende.',
     lead: 'Cuidamos do seu site e da sua empresa no Google todo mês, para mais gente encontrar você, entrar no site e chamar no WhatsApp.',
+    fim: 'Relatório todo mês', fimTxt: 'Seguimos cuidando todo mês e mostramos no relatório quantas pessoas chegaram até você.',
     ficha: [['Investimento', 'plano mensal'], ['Primeiro passo', 'diagnóstico do seu site'], ['Acompanhamento', 'todo mês'], ['Relatório', 'mensal, sem tecniquês'], ['Orçamento', 'em até 4 horas']],
     antes: ['Quem procura o seu serviço na região não encontra a sua empresa.', 'O perfil no Google Maps está incompleto ou desatualizado.', 'O site existe, mas quase ninguém chega até ele.'],
     depois: ['Sua empresa subindo nas buscas que trazem cliente de verdade.', 'Perfil no Google Maps completo, com fotos, horários e avaliações.', 'Um relatório por mês mostrando quantas pessoas chegaram até você.'],
@@ -220,17 +221,17 @@ ${s.calc ? `<section class="band" style="padding-top:0"><div class="in">
   <div class="route">
     <svg aria-hidden="true"></svg>
     <ol>
-      <li><h3>Conversa</h3><p>Você conta pelo WhatsApp o que precisa, do seu jeito, sem termos técnicos.</p></li>
-      <li><h3>Orçamento</h3><p>Em até 4 horas você recebe o que será feito, o prazo e o preço fechado.</p></li>
-      <li><h3>Desenvolvimento</h3><p>Você acompanha o andamento e aprova cada parte antes de ir ao ar.</p></li>
-      <li><h3>Entrega e suporte</h3><p>Colocamos no ar, ensinamos a usar e seguimos junto por 30 dias.</p></li>
+      <li><h3>Conversa</h3><b class="when">Hoje mesmo</b><p>Você conta pelo WhatsApp o que precisa, do seu jeito, sem termos técnicos.</p></li>
+      <li><h3>Orçamento</h3><b class="when">Em até 4 horas</b><p>Você recebe o que será feito, o prazo e o preço fechado.</p></li>
+      <li><h3>Desenvolvimento</h3><b class="when">${esc(s.dev || 'Prazo fechado no orçamento')}</b><p>Você acompanha o andamento e aprova cada parte antes de ir ao ar.</p></li>
+      <li><h3>${esc(s.fim ? 'Acompanhamento' : 'Entrega e suporte')}</h3><b class="when">${esc(s.fim || '30 dias de suporte')}</b><p>${esc(s.fimTxt || 'Colocamos no ar, ensinamos a usar e seguimos junto depois da entrega.')}</p></li>
     </ol>
   </div>
 </div></section>
 
 <section class="band"><div class="in faq-wrap">
   <div>
-    <h2>Perguntas sobre ${esc(s.nome.charAt(0).toLowerCase() + s.nome.slice(1))}.</h2>
+    <h2>Perguntas sobre ${esc(/^[A-Z][a-zà-ú]/.test(s.nome) ? s.nome.charAt(0).toLowerCase() + s.nome.slice(1) : s.nome)}.</h2>
     <p class="sub">Ficou alguma dúvida? Chama no WhatsApp que a gente responde.</p>
     <div class="ctas"><a class="btn b-blue" data-wa="${msg}" href="#">${WA_ICO}Tirar dúvida no WhatsApp</a></div>
   </div>
@@ -240,7 +241,7 @@ ${s.calc ? `<section class="band" style="padding-top:0"><div class="in">
 <section class="band" style="padding-top:0"><div class="in">
   <h2>Outros serviços.</h2>
   <p class="sub">Tudo se conecta: comece por um e some os outros quando fizer sentido.</p>
-  <div class="others">${ORDEM.filter(k => k !== id).map(k => `<a href="#${k}"><i data-ico="${k}"></i>${esc(S[k].nome)}</a>`).join('')}</div>
+  <ul class="others">${ORDEM.filter(k => k !== id).map(k => `<li><a href="#${k}"><i data-ico="${k}"></i>${esc(S[k].nome)}</a></li>`).join('')}</ul>
 </div></section>
 
 <section class="band blue final" id="contato">
