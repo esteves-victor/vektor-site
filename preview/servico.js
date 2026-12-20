@@ -202,7 +202,13 @@ ${s.planos ? `<section class="band" style="padding-top:0"><div class="in">
   <div class="uses">${s.ideal.map(([t, d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
 </div></section>
 
-${s.extras ? `<section class="band" style="padding-top:0"><div class="in">
+<section class="band black"><div class="in">
+  <h2>Na prática.</h2>
+  <p class="sub">Projetos da Vektor com este serviço.</p>
+  <div class="projs" data-proj="${id}" data-go style="margin-top:40px"></div>
+</div></section>
+
+${s.extras ? `<section class="band"><div class="in">
   <h2>Quer o pacote completo?</h2>
   <p class="sub">Serviços que você pode somar ao seu site.</p>
   <div class="plans">${s.extras.map(([n, d, p]) => `<div class="plan"><h3>${esc(n)}</h3><p class="p">${esc(p)}</p><p>${esc(d)}</p></div>`).join('')}</div>
@@ -270,8 +276,8 @@ trocar();
 addEventListener('hashchange', () => {
   if (!trocar()) return;
   scrollTo({ top: 0, behavior: 'instant' });
-  const { fillIcons, fillWa, initRoutes } = window.VK;
-  fillIcons(app); fillWa(); initRoutes(app);
+  const { fillProj, fillIcons, fillWa, initRoutes } = window.VK;
+  fillProj(app); fillIcons(app); fillWa(); initRoutes(app);
 });
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');

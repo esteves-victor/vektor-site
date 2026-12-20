@@ -18,6 +18,24 @@ const ICONS = {
 const svgIco = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ''}</svg>`;
 const fillIcons = (root = document) => root.querySelectorAll('[data-ico]').forEach(e => { if (!e.firstChild) e.innerHTML = svgIco(e.dataset.ico); });
 
+/* Projetos reais. on = no ar ou funcionando; o selo do logo aparece completo só nesses */
+const NOMES = { sites: 'Sites e landing pages', seo: 'SEO e Google', sistemas: 'Sistemas sob medida', integracoes: 'Integrações', digitalizacao: 'Digitalização de documentos', automacao: 'Automação de processos', ia: 'Atendimento com IA' };
+const PROJ = [
+  { n: 'Docker', st: 'No ar', on: true, d: 'Criamos o site e cuidamos do SEO todo mês. A empresa aparece no Google para quem procura o que ela faz, e o site traz clientes novos.', sv: ['sites', 'seo'] },
+  { n: 'Automação de laudos', st: 'Funcionando', on: true, d: 'Laudos preenchidos automaticamente com os dados certos, sem ninguém digitar um por um.', sv: ['digitalizacao', 'automacao'] },
+  { n: 'Made Brasil', st: 'Em fase final', on: false, d: 'Integração com automação entre os sistemas da empresa, para a informação ir de um lado para o outro sem ninguém digitar de novo.', sv: ['integracoes', 'automacao'] },
+  { n: 'Next Waves', st: 'Em desenvolvimento', on: false, d: 'Site novo para apresentar a empresa e transformar visita em contato.', sv: ['sites'] }
+];
+const MARCA = '<svg class="pm" viewBox="0 0 26 26" aria-hidden="true"><rect x=".75" y=".75" width="24.5" height="24.5" rx="4"/><path class="rail" d="M6 18L10.5 8.5L15 14L18.5 8.5"/><path class="ln" pathLength="100" d="M6 18L10.5 8.5L15 14L18.5 8.5"/><circle cx="18.5" cy="8.5" r="2"/></svg>';
+const fillProj = (root = document) => root.querySelectorAll('[data-proj]').forEach(el => {
+  const lista = el.dataset.proj ? PROJ.filter(p => p.sv.includes(el.dataset.proj)) : PROJ;
+  if (!lista.length) { (el.closest('section') || el).remove(); return; }
+  el.innerHTML = lista.map(p => `<article class="proj${p.on ? ' on' : ''}">${MARCA}
+    <div class="ph"><h3>${p.n}</h3><span class="st">${p.st}</span></div>
+    <div class="pb"><p>${p.d}</p><ul class="tags">${p.sv.map(k => `<li><a href="servico.html#${k}"><i data-ico="${k}"></i>${NOMES[k]}</a></li>`).join('')}</ul></div>
+  </article>`).join('');
+});
+
 /* Links de WhatsApp: um número só, mensagem por contexto */
 const WA = 'https://wa.me/5511953914167?text=';
 const fillWa = (root = document) => root.querySelectorAll('[data-wa]').forEach(a => {
@@ -52,7 +70,7 @@ const initRoutes = (root = document) => {
   root.querySelectorAll('.route,[data-go]').forEach(e => goObs.observe(e));
 };
 
-window.VK = { svgIco, fillIcons, fillWa, ICONS, initRoutes };
-fillIcons(); fillWa();
+window.VK = { svgIco, fillIcons, fillWa, fillProj, ICONS, initRoutes };
+fillProj(); fillIcons(); fillWa();
 document.fonts.ready.then(() => initRoutes());
 }
