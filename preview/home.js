@@ -1,81 +1,84 @@
-/* Vektor — vitrine animada do hero */
+/* Vektor — home: o diagrama azul se monta, peça por peça, conforme a pessoa rola */
 {
-const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const show = document.getElementById('show');
-const wires = document.getElementById('wires');
-const win = show.querySelector('.win'), dash = show.querySelector('.dash'), phone = show.querySelector('.phone');
+const net = document.getElementById('net');
+const now = document.getElementById('now');
+const bars = [...document.querySelectorAll('.bar6 i')];
+const steps = [...document.querySelectorAll('#steps .step')];
+const { ICONS } = window.VK;
 
-/* Fios entre o site, o painel e o celular */
-function drawWires() {
-  const W = show.clientWidth, H = show.clientHeight, r = 14;
-  wires.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const box = e => ({ l: e.offsetLeft, t: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight });
-  const a = box(win), b = box(dash), c = box(phone);
-  const x1 = a.l + a.w * .3, ya = a.t + a.h, yb = c.t + c.h * .74;
-  const w1 = `M${x1} ${ya} V${yb - r} Q${x1} ${yb} ${x1 + r} ${yb} H${c.l}`;
-  const x2 = c.l + c.w * .62, w2 = `M${x2} ${c.t} V${b.t + b.h}`;
-  const paths = [w1];
-  if (c.t - (b.t + b.h) > 10) paths.push(w2);
-  wires.innerHTML = paths.map(d =>
-    `<path class="w" pathLength="100" d="${d}"/><path class="wp" pathLength="100" d="${d}"/><path class="wp b" pathLength="100" d="${d}"/>`
-  ).join('') + `<circle cx="${x1}" cy="${ya}" r="4"/><circle cx="${c.l}" cy="${yb}" r="4"/>`
-    + (paths.length > 1 ? `<circle cx="${x2}" cy="${b.t + b.h}" r="4"/><circle cx="${x2}" cy="${c.t}" r="4"/>` : '');
-}
-const showObs = new ResizeObserver(drawWires);
-showObs.observe(show);
+/* Cada peça entra no passo em que aparece na história */
+const NODES = [
+  { x: 100, y: 100, t: 'Google', i: 'busca', s: 1 },
+  { x: 300, y: 100, t: 'Seu site', i: 'sites', s: 1 },
+  { x: 500, y: 100, t: 'WhatsApp IA', i: 'ia', s: 2 },
+  { x: 500, y: 320, t: 'Sistema', i: 'sistemas', s: 3 },
+  { x: 300, y: 320, t: 'Financeiro', i: 'financeiro', s: 4 },
+  { x: 100, y: 320, t: 'Planilha', i: 'planilha', s: 4 },
+  { x: 300, y: 540, t: 'Automação', i: 'automacao', s: 5 },
+  { x: 500, y: 540, t: 'Cliente avisado', i: 'aviso', s: 5 },
+  { x: 100, y: 540, t: 'Documentos', i: 'digitalizacao', s: 6 }
+];
+const EDGES = [
+  { d: 'M146 100H254', s: 1 },
+  { d: 'M346 100H454', s: 2 },
+  { d: 'M500 194V274', s: 3 },
+  { d: 'M454 320H346', s: 4 },
+  { d: 'M254 320H146', s: 4 },
+  { d: 'M300 414V494', s: 5 },
+  { d: 'M346 540H454', s: 5 },
+  { d: 'M254 540H146', s: 6 }
+];
+const NOW = [
+  'Sua empresa, peça por peça',
+  'Cliente encontra o seu site no Google',
+  'A IA responde no WhatsApp na hora',
+  'O pedido entra no seu sistema',
+  'Financeiro e planilha atualizados sozinhos',
+  'Confirmação e cobrança no automático',
+  'Laudos e documentos prontos sozinhos'
+];
 
-if (!reduz) {
-  /* Conversa do agente de IA, em ciclo */
-  const msgs = document.getElementById('msgs');
-  const CONVERSA = [
-    ['c', 'Oi! Queria agendar uma avaliação.'],
-    ['a', 'Oi! Tenho quinta às 14h ou sexta às 10h. Qual fica melhor?'],
-    ['c', 'Quinta às 14h.'],
-    ['a', 'Agendado! Te mando um lembrete na véspera.', 'Avaliação agendada pela IA']
-  ];
-  let ativo = true, timers = [];
-  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-  const bolha = (k, txt) => { const p = document.createElement('p'); p.className = k; p.textContent = txt; msgs.append(p); return p; };
-  function conversa() {
-    msgs.textContent = '';
-    let t = 700;
-    CONVERSA.forEach(([k, txt, evento]) => {
-      if (k === 'a') {
-        later(() => { const d = bolha('t', ''); d.innerHTML = '<i></i><i></i><i></i>'; }, t);
-        t += 1300;
-        later(() => { msgs.querySelector('.t')?.remove(); bolha('a', txt); if (evento) push(evento, false); }, t);
-        t += 1500;
-      } else {
-        later(() => bolha('c', txt), t);
-        t += 1100;
-      }
-    });
-    later(conversa, t + 2600);
-  }
+/* Linhas primeiro, para as caixas ficarem por cima */
+net.innerHTML =
+  EDGES.map(e => `<g class="ed" data-s="${e.s}"><path class="e" d="${e.d}"/><path class="el" pathLength="100" d="${e.d}"/><path class="ep" pathLength="100" d="${e.d}"/></g>`).join('') +
+  NODES.map(n => `<g class="nd" data-s="${n.s}">
+    <g class="pl"><rect class="bx" x="${n.x - 46}" y="${n.y - 46}" width="92" height="92" rx="18"/><g class="ig" transform="translate(${n.x - 22} ${n.y - 22}) scale(1.83)">${ICONS[n.i]}</g></g>
+    <rect class="halo" x="${n.x - 46}" y="${n.y - 46}" width="92" height="92" rx="18"/>
+    <text x="${n.x}" y="${n.y + 78}">${n.t}</text>
+  </g>`).join('');
 
-  /* Painel: eventos chegando e contador de contatos */
-  const evts = document.getElementById('evts'), leads = document.getElementById('leads');
-  const EVENTOS = [['Novo lead pelo site', true], ['Cliente salvo no CRM'], ['Orçamento enviado'], ['Novo lead pelo site', true], ['Lembrete enviado no WhatsApp'], ['Pedido sincronizado com o ERP']];
-  let n = 0, total = 12;
-  function push(txt, lead) {
-    evts.querySelectorAll('small').forEach((s, i) => s.textContent = ['1 min', '3 min', '6 min', '9 min'][i] || '');
-    const li = document.createElement('li'); li.className = 'nw';
-    const i = document.createElement('i'), b = document.createElement('b'), s = document.createElement('small');
-    b.textContent = txt; s.textContent = 'agora'; li.append(i, b, s);
-    evts.prepend(li);
-    while (evts.children.length > 3) evts.lastElementChild.remove();
-    if (lead) { total++; leads.textContent = total; leads.classList.remove('bump'); void leads.offsetWidth; leads.classList.add('bump'); }
-  }
-  let evTimer = 0;
-  const evLoop = () => { const [t, l] = EVENTOS[n++ % EVENTOS.length]; push(t, l); evTimer = setTimeout(evLoop, 2900); };
+const parts = [...net.querySelectorAll('.nd,.ed')];
+let atual = -1;
 
-  /* Só anima enquanto o hero está na tela */
-  const heroObs = new IntersectionObserver(es => {
-    const vis = es[0].isIntersecting;
-    if (vis && !ativo) { ativo = true; conversa(); evTimer = setTimeout(evLoop, 1800); }
-    if (!vis && ativo) { ativo = false; timers.forEach(clearTimeout); timers = []; clearTimeout(evTimer); }
+function set(k) {
+  if (k === atual) return;
+  const subiu = k > atual;
+  atual = k;
+  parts.forEach(p => {
+    const s = +p.dataset.s, liga = s <= k;
+    if (liga && !p.classList.contains('on') && subiu && p.classList.contains('nd')) {
+      p.classList.add('new');
+      setTimeout(() => p.classList.remove('new'), 950);
+    }
+    p.classList.toggle('on', liga);
   });
-  ativo = false;
-  heroObs.observe(show);
+  bars.forEach((b, i) => b.classList.toggle('on', i < k));
+  steps.forEach((st, i) => st.classList.toggle('on', i + 1 === k));
+  now.textContent = NOW[k];
 }
+
+/* O passo ativo é o último cujo título já passou da linha de leitura.
+   No celular o painel fica preso no alto, então a linha de leitura desce. */
+let pend = false;
+function medir() {
+  pend = false;
+  const linha = innerHeight * (innerWidth <= 1000 ? .86 : .62);
+  let k = 0;
+  steps.forEach((st, i) => { if (st.querySelector('h3').getBoundingClientRect().top < linha) k = i + 1; });
+  set(k);
+}
+const pedir = () => { if (!pend) { pend = true; requestAnimationFrame(medir); } };
+addEventListener('scroll', pedir, { passive: true });
+addEventListener('resize', pedir);
+medir();
 }
