@@ -9,6 +9,7 @@ const ICONS = {
   sistemas: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h3M7.5 17h6"/>',
   integracoes: '<rect x="2.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="14.5" y="13.5" width="7" height="7" rx="1.6"/><path d="M9.5 7h3.5a2 2 0 0 1 2 2v4.5M6 10.5V15a2 2 0 0 0 2 2h6.5"/>',
   digitalizacao: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>',
+  conversa: '<path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v8a2.5 2.5 0 0 1-2.5 2.5H10L5.5 20.5v-4A2.5 2.5 0 0 1 4 14z"/><path d="M8 8.5h8M8 12h5"/>',
   venda: '<path d="M3 4h2.5l2.2 10.5h10.8L21 7H6.4"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
   financeiro: '<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.6-.8-1.6-1.2-2.8-1.2-1.7 0-2.8.9-2.8 2.1 0 2.8 5.8 1.4 5.8 4.2 0 1.2-1.2 2.1-3 2.1-1.3 0-2.4-.5-3-1.4M12 6v2M12 16v2"/>',
   planilha: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M3 14.5h18M9 4v16"/>',

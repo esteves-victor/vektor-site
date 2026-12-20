@@ -149,7 +149,7 @@ const S = {
     ]
   }
 };
-const ORDEM = ['sites', 'seo', 'ia', 'automacao', 'sistemas', 'integracoes', 'digitalizacao'];
+const ORDEM = ['sites', 'seo', 'sistemas', 'integracoes', 'digitalizacao', 'automacao', 'ia'];
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const app = document.getElementById('app');
 const WA_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>';

@@ -10,7 +10,7 @@ const { ICONS } = window.VK;
 const NODES = [
   { x: 100, y: 100, t: 'Google', i: 'busca', s: 1 },
   { x: 300, y: 100, t: 'Seu site', i: 'sites', s: 1 },
-  { x: 500, y: 100, t: 'WhatsApp IA', i: 'ia', s: 2 },
+  { x: 500, y: 100, t: 'WhatsApp', i: 'conversa', s: 2 },
   { x: 500, y: 320, t: 'Sistema', i: 'sistemas', s: 3 },
   { x: 300, y: 320, t: 'Financeiro', i: 'financeiro', s: 4 },
   { x: 100, y: 320, t: 'Planilha', i: 'planilha', s: 4 },
@@ -31,7 +31,7 @@ const EDGES = [
 const NOW = [
   'Sua empresa, peça por peça',
   'Cliente encontra o seu site no Google',
-  'A IA responde no WhatsApp na hora',
+  'Mais contatos chegando no WhatsApp',
   'O pedido entra no seu sistema',
   'Financeiro e planilha atualizados sozinhos',
   'Confirmação e cobrança no automático',
