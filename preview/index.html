@@ -4,32 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prévia do site Vektor</title>
-<meta name="claude:search" content="Prévia da nova página inicial da Vektor, empresa de tecnologia que desenvolve sites, sistemas, integrações, automações e agentes de IA. Visual escuro com azul e ciano, um diagrama animado de sistemas conectados no topo, serviços com telas animadas, um terminal mostrando uma automação rodando e uma linha do processo de trabalho. Parecida com a home de uma empresa de software.">
-<meta name="description" content="A Vektor desenvolve sites, sistemas, integrações e automações com IA para empresas que querem vender mais e operar sem retrabalho.">
+<meta name="claude:search" content="Prévia da nova página inicial da Vektor, empresa de tecnologia que cria sites, landing pages, sistemas, integrações, automações e agentes de IA. Visual escuro com ciano e azul: no topo, um site, um painel de leads e um atendimento por IA no WhatsApp funcionando; ao rolar, uma linha de circuito desce pela página e vai se conectando a cada serviço. Inclui antes e depois, serviços com páginas próprias, processo, projetos e contato.">
+<meta name="description" content="Sites que vendem, sistemas sob medida, integrações, automações e agentes de IA para empresas que querem crescer sem aumentar a equipe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="nav" id="topo">
+<header class="nav">
   <div class="in">
-    <a class="logo" href="#topo" aria-label="Vektor, início">
-      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true">
-        <rect x=".75" y=".75" width="24.5" height="24.5" rx="4" stroke="#00D4FF" stroke-width="1.3"/>
-        <path d="M6 18L10.5 8.5L15 14L18.5 8.5" stroke="#00D4FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="18.5" cy="8.5" r="1.9" fill="#0057FF"/>
-      </svg>
+    <a class="logo" href="index.html" aria-label="Vektor, início">
+      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x=".75" y=".75" width="24.5" height="24.5" rx="4" stroke="#00D4FF" stroke-width="1.3"/><path d="M6 18L10.5 8.5L15 14L18.5 8.5" stroke="#00D4FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.5" cy="8.5" r="1.9" fill="#0057FF"/></svg>
       <span>VEKTOR</span>
     </a>
     <nav id="menu" aria-label="Principal">
       <a href="#servicos">Serviços</a>
-      <a href="#fluxo">Automação</a>
       <a href="#processo">Como trabalhamos</a>
       <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
     </nav>
-    <a class="btn pri sm" href="https://wa.me/5511953914167?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Vektor%20e%20quero%20iniciar%20um%20projeto." target="_blank" rel="noopener">Iniciar projeto</a>
+    <a class="btn pri sm" href="https://wa.me/5511953914167?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Vektor%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento</a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
@@ -37,167 +33,178 @@
 <main>
 <section class="hero">
   <div class="in hero-grid">
-    <div class="copy">
+    <div class="copy" data-port="h1">
       <h1>
-        <span class="ln"><span style="--i:0">Software que</span></span>
-        <span class="ln"><span style="--i:1">trabalha pelo</span></span>
-        <span class="ln"><span style="--i:2">seu negócio.</span></span>
+        <span class="ln"><span style="--i:0">Mais clientes.</span></span>
+        <span class="ln"><span style="--i:1">Menos trabalho</span></span>
+        <span class="ln"><span style="--i:2">manual.</span></span>
       </h1>
-      <p class="lead">A Vektor desenvolve sites, sistemas, integrações e automações com IA para empresas que querem vender mais e parar de fazer à mão o que uma máquina faz melhor.</p>
+      <p class="lead">Criamos sites que vendem, sistemas sob medida, integrações, automações e agentes de IA para empresas que querem crescer sem aumentar a equipe.</p>
       <div class="ctas">
-        <a class="btn pri" href="https://wa.me/5511953914167?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Vektor%20e%20quero%20iniciar%20um%20projeto." target="_blank" rel="noopener">Iniciar um projeto</a>
-        <a class="btn ghost" href="#servicos">Ver o que fazemos</a>
+        <a class="btn pri" href="https://wa.me/5511953914167?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Vektor%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento</a>
+        <a class="btn ghost" href="#servicos">Ver serviços</a>
       </div>
-      <p class="proof">Mais de 10 anos integrando sistemas de missão crítica em grandes empresas.</p>
+      <ul class="checks">
+        <li>Orçamento em até 4 horas</li>
+        <li>Landing page no ar em até 72 horas</li>
+        <li>30 dias de suporte depois da entrega</li>
+      </ul>
     </div>
-    <div class="net-wrap">
-      <svg id="net" viewBox="0 0 640 600" role="img" aria-label="Diagrama: site, WhatsApp, e-mail e planilha enviando dados para a Vektor, que distribui para CRM, ERP e um agente de IA"></svg>
+
+    <div class="show" id="show" aria-label="Exemplo: um site captando contatos, um painel mostrando os leads e um agente de IA agendando pelo WhatsApp">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <div class="win" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><span>aurora.com.br</span></div>
+        <div class="site">
+          <div class="snav"><b>Aurora</b><i></i><i></i><i></i><em>Agendar</em></div>
+          <div class="shero">
+            <div><h4>Sua pele merece um cuidado de verdade.</h4><p></p><p class="s"></p><em>Agendar avaliação</em></div>
+            <div class="art"><i class="sun"></i><i class="h1"></i><i class="h2"></i></div>
+          </div>
+          <div class="scards"><div><i></i><b>Limpeza de pele</b></div><div><i></i><b>Peeling</b></div><div><i></i><b>Drenagem</b></div></div>
+        </div>
+      </div>
+      <div class="dash" aria-hidden="true">
+        <div class="dh"><span>Painel de hoje</span><span class="on">ao vivo</span></div>
+        <div class="num"><strong id="leads">12</strong><span>novos contatos</span></div>
+        <ul class="evts" id="evts">
+          <li><i></i><b>Novo lead pelo site</b><small>agora</small></li>
+          <li><i></i><b>Cliente salvo no CRM</b><small>2 min</small></li>
+          <li><i></i><b>Orçamento enviado</b><small>5 min</small></li>
+        </ul>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="scr">
+          <div class="ph"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17l4.5-9.5L15 13l3.5-5.5"/></svg></i><div><b>Aurora · assistente</b><small>online</small></div></div>
+          <div class="msgs" id="msgs">
+            <p class="c">Oi! Queria agendar uma avaliação.</p>
+            <p class="a">Oi! Tenho quinta às 14h ou sexta às 10h. Qual fica melhor?</p>
+            <p class="c">Quinta às 14h.</p>
+            <p class="a">Agendado! Te mando um lembrete na véspera.</p>
+          </div>
+        </div>
+      </div>
+      <p class="ex">Exemplo ilustrativo</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="in">
+    <div class="head" data-port="h2">
+      <h2>Se o seu dia a dia está assim, dá para resolver.</h2>
+      <p class="sub">Os problemas mais comuns que encontramos em pequenas e médias empresas, e o que colocamos no lugar.</p>
+    </div>
+    <div class="pains" data-port=".pain">
+      <div class="pains-h"><span>Hoje</span><span></span><span>Com a Vektor</span></div>
+      <ul>
+        <li class="pain"><span class="a">O cliente chama no WhatsApp à noite e só recebe resposta no dia seguinte.</span><span class="link" style="--i:0"><i></i></span><span class="b"><b>Um agente de IA responde na hora, 24 horas por dia.</b><a href="servico.html#ia">Agentes de IA</a></span></li>
+        <li class="pain"><span class="a">O site existe, mas não aparece no Google e não traz nenhum contato.</span><span class="link" style="--i:1"><i></i></span><span class="b"><b>Uma página feita para ser encontrada e virar conversa.</b><a href="servico.html#sites">Sites e landing pages</a></span></li>
+        <li class="pain"><span class="a">A mesma informação é digitada na loja, no ERP e na planilha.</span><span class="link" style="--i:2"><i></i></span><span class="b"><b>Os sistemas passam os dados de um para o outro sozinhos.</b><a href="servico.html#integracoes">Integrações e APIs</a></span></li>
+        <li class="pain"><span class="a">Orçamento, confirmação e cobrança feitos à mão, um por um.</span><span class="link" style="--i:3"><i></i></span><span class="b"><b>Fluxos automáticos que fazem isso enquanto você atende.</b><a href="servico.html#automacao">Automação de processos</a></span></li>
+        <li class="pain"><span class="a">Agenda no caderno, controle em planilha, informação no grupo.</span><span class="link" style="--i:4"><i></i></span><span class="b"><b>Um sistema com tudo num painel, no computador ou no celular.</b><a href="servico.html#sistemas">Sistemas web</a></span></li>
+      </ul>
     </div>
   </div>
 </section>
 
 <section class="band" id="servicos">
   <div class="in">
-    <div class="head">
-      <h2>Do site ao processo com IA, tudo conectado.</h2>
-      <p>Seis frentes que se completam. Você pode começar por uma e crescer para as outras sem refazer nada.</p>
+    <div class="head" data-port="h2">
+      <h2>O que fazemos.</h2>
+      <p class="sub">Seis serviços que se conectam. Você começa por um e cresce para os outros sem refazer nada.</p>
     </div>
-    <div class="svcs" id="svcs">
-      <div class="list" role="tablist" aria-label="Serviços">
-        <button class="svc on" role="tab" aria-selected="true" aria-controls="screen" data-k="site.vektor"><b>Sites e landing pages</b><span>Páginas rápidas e bem-feitas, pensadas para transformar visita em contato.</span><i class="bar"></i></button>
-        <button class="svc" role="tab" aria-selected="false" aria-controls="screen" data-k="painel.vektor"><b>Sistemas web</b><span>Painéis, reservas, cadastros e controles sob medida, acessíveis de qualquer lugar.</span><i class="bar"></i></button>
-        <button class="svc" role="tab" aria-selected="false" aria-controls="screen" data-k="api.vektor"><b>Integrações e APIs</b><span>Loja, ERP, CRM, planilha e WhatsApp trocando dados sem ninguém copiar e colar.</span><i class="bar"></i></button>
-        <button class="svc" role="tab" aria-selected="false" aria-controls="screen" data-k="fluxos.vektor"><b>Automação de processos</b><span>Tarefas repetitivas rodando sozinhas, com aviso quando algo precisa de você.</span><i class="bar"></i></button>
-        <button class="svc" role="tab" aria-selected="false" aria-controls="screen" data-k="agente.vektor"><b>Agentes de IA</b><span>Atendimento, triagem e leitura de documentos com IA treinada no seu negócio.</span><i class="bar"></i></button>
-        <button class="svc" role="tab" aria-selected="false" aria-controls="screen" data-k="docs.vektor"><b>Digitalização</b><span>Do papel e da planilha solta para um processo digital, organizado e medido.</span><i class="bar"></i></button>
-      </div>
-
-      <div class="screen" id="screen" role="tabpanel" aria-live="polite">
-        <div class="chrome"><i></i><i></i><i></i><span id="addr">site.vektor</span></div>
-        <div class="stage">
-          <div class="scene s-site on" aria-hidden="true">
-            <div class="wf">
-              <div class="r nav"><i class="b" style="--w:18%"></i><i class="b gap" style="--w:46%"></i><i class="b c" style="--w:14%"></i></div>
-              <i class="b h1" style="--w:72%"></i>
-              <i class="b h2" style="--w:54%"></i>
-              <i class="b p" style="--w:62%"></i>
-              <i class="b cta"></i>
-              <div class="r cols"><i class="b"></i><i class="b"></i><i class="b"></i></div>
-            </div>
-          </div>
-          <div class="scene s-sys" aria-hidden="true">
-            <div class="kpis"><div><small>Reservas no mês</small><b>128</b></div><div><small>Taxa de ocupação</small><b>86%</b></div><div><small>Pendentes</small><b>4</b></div></div>
-            <div class="bars"><i style="--h:42%"></i><i style="--h:58%"></i><i style="--h:51%"></i><i style="--h:74%"></i><i style="--h:66%"></i><i style="--h:88%"></i><i style="--h:79%"></i><i style="--h:94%"></i></div>
-            <div class="rows"><p><span>Sáb 14/03 · Festa infantil</span><em class="ok">confirmado</em></p><p><span>Dom 15/03 · Aniversário</span><em class="ok">confirmado</em></p><p><span>Sáb 21/03 · Casamento</span><em>aguardando sinal</em></p></div>
-          </div>
-          <div class="scene s-int" aria-hidden="true">
-            <svg viewBox="0 0 400 260">
-              <path class="wire" d="M92 80 C 170 80, 170 130, 200 130"/><path class="wire" d="M92 190 C 170 190, 170 130, 200 130"/><path class="wire" d="M200 130 C 230 130, 230 80, 308 80"/><path class="wire" d="M200 130 C 230 130, 230 190, 308 190"/>
-              <path class="pk" pathLength="100" d="M92 80 C 170 80, 170 130, 200 130" style="--s:1.6s"/><path class="pk" pathLength="100" d="M92 190 C 170 190, 170 130, 200 130" style="--s:1.9s;--o:-.7s"/><path class="pk" pathLength="100" d="M200 130 C 230 130, 230 80, 308 80" style="--s:1.6s;--o:-.4s"/><path class="pk" pathLength="100" d="M200 130 C 230 130, 230 190, 308 190" style="--s:1.8s;--o:-1.1s"/>
-              <g class="box"><rect x="12" y="56" width="80" height="48" rx="10"/><text x="52" y="85">Loja</text></g>
-              <g class="box"><rect x="12" y="166" width="80" height="48" rx="10"/><text x="52" y="195">Site</text></g>
-              <g class="box hub"><rect x="172" y="104" width="56" height="52" rx="12"/><path d="M186 140l8-16 8 9 6-10" /><circle cx="208" cy="123" r="3"/></g>
-              <g class="box"><rect x="308" y="56" width="80" height="48" rx="10"/><text x="348" y="85">ERP</text></g>
-              <g class="box"><rect x="308" y="166" width="80" height="48" rx="10"/><text x="348" y="195">CRM</text></g>
-              <text class="tag" x="134" y="64">pedido</text><text class="tag" x="262" y="226">cliente</text>
-            </svg>
-          </div>
-          <div class="scene s-auto" aria-hidden="true">
-            <ol class="steps">
-              <li style="--i:0"><i></i>Formulário recebido no site</li>
-              <li style="--i:1"><i></i>Dados do cliente validados</li>
-              <li style="--i:2"><i></i>Pedido criado no sistema</li>
-              <li style="--i:3"><i></i>Equipe avisada por e-mail</li>
-              <li style="--i:4"><i></i>Cliente confirmado no WhatsApp</li>
-            </ol>
-          </div>
-          <div class="scene s-ia" aria-hidden="true">
-            <div class="chat">
-              <p class="me">Vocês entregam em Osasco?</p>
-              <p class="dots"><i></i><i></i><i></i></p>
-              <p class="bot">Entregamos sim. Para Osasco o prazo é de 1 dia útil. Quer que eu já monte seu pedido?</p>
-              <p class="me late">Quero, pode montar.</p>
-            </div>
-          </div>
-          <div class="scene s-dig" aria-hidden="true">
-            <div class="paper"><i></i><i></i><i></i><i></i><i></i><i></i><span class="scan"></span></div>
-            <div class="form">
-              <label>Cliente<i style="--d:.5s"></i></label>
-              <label>Data<i style="--d:.9s"></i></label>
-              <label>Valor<i style="--d:1.3s"></i></label>
-              <label>Status<i class="st" style="--d:1.7s"></i></label>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p class="note">Telas ilustrativas, com dados de exemplo.</p>
-  </div>
-</section>
-
-<section class="band alt" id="fluxo">
-  <div class="in flow">
-    <div class="flow-copy">
-      <h2>Um pedido entra. O resto acontece sozinho.</h2>
-      <p>O cliente preenche o formulário, o pedido vai para o sistema, o estoque é reservado, a equipe recebe um resumo e o cliente recebe a confirmação no WhatsApp. Em menos de um segundo, sem ninguém copiar e colar nada.</p>
-      <p>É esse tipo de fluxo que montamos: conectado aos sistemas que você já usa, documentado e monitorado.</p>
-    </div>
-    <div class="term" aria-label="Exemplo de registro de uma automação de pedidos">
-      <div class="chrome"><i></i><i></i><i></i><span>fluxo-de-pedidos</span></div>
-      <div class="log" id="log"></div>
-      <p class="note">Exemplo ilustrativo.</p>
+    <div class="mods">
+      <a class="mod" href="servico.html#sites" data-port="h3">
+        <span class="ico" data-ico="sites"></span>
+        <div><h3>Sites e landing pages<span class="state">conectado</span></h3><p class="pitch">Um site que trabalha 24 horas trazendo cliente.</p><p>Rápido, bonito e feito para aparecer no Google e transformar visita em conversa no WhatsApp.</p></div>
+        <ul><li>Landing page no ar em até 72 horas</li><li>SEO e Google Analytics configurados</li><li>Perfeito no celular</li></ul>
+        <span class="go">Conhecer</span>
+      </a>
+      <a class="mod" href="servico.html#sistemas" data-port="h3">
+        <span class="ico" data-ico="sistemas"></span>
+        <div><h3>Sistemas web<span class="state">conectado</span></h3><p class="pitch">Seu negócio inteiro num painel.</p><p>Reservas, orçamentos, cadastros e estoque sob medida, acessíveis de qualquer lugar.</p></div>
+        <ul><li>Painel com login por usuário</li><li>Relatórios e indicadores</li><li>Feito para a sua rotina</li></ul>
+        <span class="go">Conhecer</span>
+      </a>
+      <a class="mod" href="servico.html#integracoes" data-port="h3">
+        <span class="ico" data-ico="integracoes"></span>
+        <div><h3>Integrações e APIs<span class="state">conectado</span></h3><p class="pitch">Seus sistemas conversando entre si.</p><p>Loja, ERP, CRM, planilhas, pagamentos e WhatsApp trocando dados sem ninguém copiar e colar.</p></div>
+        <ul><li>APIs REST, SOAP e webhooks</li><li>ERP, CRM e e-commerce</li><li>Monitoramento de falhas</li></ul>
+        <span class="go">Conhecer</span>
+      </a>
+      <a class="mod" href="servico.html#automacao" data-port="h3">
+        <span class="ico" data-ico="automacao"></span>
+        <div><h3>Automação de processos<span class="state">conectado</span></h3><p class="pitch">O trabalho repetitivo sai das mãos da equipe.</p><p>Orçamentos, confirmações, lembretes, relatórios e cobranças rodando sozinhos.</p></div>
+        <ul><li>Avisos por e-mail e WhatsApp</li><li>Formulários ligados a planilhas e CRM</li><li>Fluxo documentado</li></ul>
+        <span class="go">Conhecer</span>
+      </a>
+      <a class="mod" href="servico.html#ia" data-port="h3">
+        <span class="ico" data-ico="ia"></span>
+        <div><h3>Agentes de IA<span class="state">conectado</span></h3><p class="pitch">Atendimento que responde em segundos, a qualquer hora.</p><p>IA treinada com as informações do seu negócio para atender, qualificar clientes e agendar.</p></div>
+        <ul><li>No WhatsApp ou no site</li><li>Treinado com os seus dados</li><li>Painel das conversas</li></ul>
+        <span class="go">Conhecer</span>
+      </a>
+      <a class="mod" href="servico.html#digitalizacao" data-port="h3">
+        <span class="ico" data-ico="digitalizacao"></span>
+        <div><h3>Digitalização<span class="state">conectado</span></h3><p class="pitch">Do papel para o digital, sem perder nada.</p><p>Fichas, cadernos e planilhas soltas viram um processo digital com histórico, busca e indicadores.</p></div>
+        <ul><li>Formulários digitais</li><li>Migração dos dados atuais</li><li>Acesso pelo celular</li></ul>
+        <span class="go">Conhecer</span>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="band" id="processo">
+<section class="band alt" id="processo">
   <div class="in">
-    <div class="head">
+    <div class="head" data-port="h2">
       <h2>Como trabalhamos.</h2>
-      <p>Um caminho curto entre a sua ideia e um sistema rodando, com você acompanhando cada etapa.</p>
+      <p class="sub">Um caminho curto entre a sua ideia e um sistema rodando, com você acompanhando cada etapa.</p>
     </div>
-    <div class="route" id="route">
-      <svg class="track" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0 20 H1000"/></svg>
+    <div class="route" data-port=".stop>i">
+      <i class="base"></i><i class="bar"></i>
       <div class="stop" style="--i:0"><i></i><h3>Diagnóstico</h3><p>Entendemos o processo, os sistemas que você já usa e onde está o gargalo.</p></div>
-      <div class="stop" style="--i:1"><i></i><h3>Proposta</h3><p>Escopo, prazo e investimento definidos por escrito antes de começar.</p></div>
-      <div class="stop" style="--i:2"><i></i><h3>Desenvolvimento</h3><p>Entregas parciais para você ver, testar e validar cada parte.</p></div>
-      <div class="stop" style="--i:3"><i></i><h3>Entrega e suporte</h3><p>Publicamos, treinamos sua equipe e seguimos junto nos primeiros 30 dias.</p></div>
+      <div class="stop" style="--i:1"><i></i><h3>Proposta</h3><p>Escopo, prazo e investimento por escrito, em até 4 horas.</p></div>
+      <div class="stop" style="--i:2"><i></i><h3>Desenvolvimento</h3><p>Entregas parciais para você ver, testar e pedir ajustes.</p></div>
+      <div class="stop" style="--i:3"><i></i><h3>Entrega e suporte</h3><p>Publicamos, treinamos sua equipe e seguimos junto por 30 dias.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band alt">
+<section class="band">
   <div class="in base">
-    <div class="fig"><b>10+</b><span>anos integrando sistemas de missão crítica em grandes empresas</span></div>
+    <div class="fig" data-port="b"><b>10+</b><span>anos integrando sistemas de missão crítica em grandes empresas</span></div>
     <div>
-      <p class="big">A mesma engenharia que mantém operações corporativas no ar agora a serviço de negócios de todos os tamanhos.</p>
-      <ul class="stack">
-        <li>MuleSoft</li><li>APIs REST e SOAP</li><li>Python</li><li>React</li><li>Supabase</li><li>Docker</li><li>SQL Server</li><li>Oracle</li><li>Vercel</li><li>Nuvemshop</li><li>WhatsApp</li><li>IA generativa</li>
-      </ul>
+      <p class="big">A mesma engenharia que mantém operações corporativas no ar, agora a serviço de negócios de todos os tamanhos.</p>
+      <ul class="stack"><li>MuleSoft</li><li>APIs REST e SOAP</li><li>Python</li><li>React</li><li>Supabase</li><li>Docker</li><li>SQL Server</li><li>Oracle</li><li>Vercel</li><li>Nuvemshop</li><li>WhatsApp</li><li>IA generativa</li></ul>
     </div>
   </div>
 </section>
 
-<section class="band" id="projetos">
+<section class="band alt" id="projetos">
   <div class="in">
-    <div class="head">
+    <div class="head" data-port="h2">
       <h2>Projetos no ar.</h2>
-      <p>Negócios reais, problemas diferentes.</p>
+      <p class="sub">Negócios reais, problemas diferentes.</p>
     </div>
-    <div class="cases">
-      <article><span class="kind">Sistema</span><h3>Lorrany Espaço Fest</h3><p>Reservas e orçamentos que viviam no WhatsApp e no papel viraram um sistema com calendário de disponibilidade, painel administrativo e avisos automáticos.</p></article>
+    <div class="cases" data-port="h3">
+      <article><span class="kind">Sistema web</span><h3>Lorrany Espaço Fest</h3><p>Reservas e orçamentos que viviam no WhatsApp e no papel viraram um sistema com calendário de disponibilidade, painel administrativo e avisos automáticos.</p></article>
       <article><span class="kind">E-commerce</span><h3>FORMA, moda fitness</h3><p>Tema de Nuvemshop construído do zero para uma marca de moda feminina, pensado primeiro para o celular.</p></article>
       <article><span class="kind">Presença digital</span><h3>Lava rápido, SP e Osasco</h3><p>Estratégia, conteúdo e gestão de redes sociais para um negócio local, em contrato recorrente.</p></article>
     </div>
+    <blockquote class="quote" data-port="p">
+      <p>O sistema de reservas transformou completamente como gerencio os eventos. Antes era tudo no WhatsApp e papel. Agora tudo é automático.</p>
+      <footer>Lorrany, Lorrany Espaço Fest</footer>
+    </blockquote>
   </div>
 </section>
 
 <section class="final" id="contato">
   <div class="in">
-    <h2>Qual processo do seu negócio deveria rodar sozinho?</h2>
-    <p>Conte o que você precisa. Montamos o caminho, o prazo e o investimento antes de qualquer linha de código.</p>
+    <h2>Pronto para vender mais e trabalhar menos?</h2>
+    <p class="sub">Conte o que você precisa e receba um orçamento em até 4 horas, sem compromisso.</p>
     <div class="ctas">
-      <a class="btn pri" href="https://wa.me/5511953914167?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Vektor%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Conversar no WhatsApp</a>
+      <a class="btn pri" data-port="" style="--dy:25px" href="https://wa.me/5511953914167?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Vektor%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
       <a class="btn ghost" href="https://calculadora.vektordev.com.br/" target="_blank" rel="noopener">Calcular o custo de um agente de IA</a>
     </div>
   </div>
@@ -206,12 +213,17 @@
 
 <footer class="foot">
   <div class="in">
-    <a class="logo" href="#topo" aria-label="Vektor, início"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x=".75" y=".75" width="24.5" height="24.5" rx="4" stroke="#00D4FF" stroke-width="1.3"/><path d="M6 18L10.5 8.5L15 14L18.5 8.5" stroke="#00D4FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.5" cy="8.5" r="1.9" fill="#0057FF"/></svg><span>VEKTOR</span></a>
-    <p>Tecnologia para negócios · São Paulo</p>
-    <p><a href="https://instagram.com/vektor.dev" target="_blank" rel="noopener">Instagram</a> <a href="https://linkedin.com/company/vektor-dev" target="_blank" rel="noopener">LinkedIn</a> © 2026</p>
+    <div>
+      <a class="logo" href="index.html" aria-label="Vektor, início"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x=".75" y=".75" width="24.5" height="24.5" rx="4" stroke="#00D4FF" stroke-width="1.3"/><path d="M6 18L10.5 8.5L15 14L18.5 8.5" stroke="#00D4FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.5" cy="8.5" r="1.9" fill="#0057FF"/></svg><span>VEKTOR</span></a>
+      <p>Sites, sistemas, integrações, automações e IA para empresas. São Paulo.</p>
+    </div>
+    <div><h4>Serviços</h4><ul><li><a href="servico.html#sites">Sites e landing pages</a></li><li><a href="servico.html#sistemas">Sistemas web</a></li><li><a href="servico.html#integracoes">Integrações e APIs</a></li><li><a href="servico.html#automacao">Automação de processos</a></li><li><a href="servico.html#ia">Agentes de IA</a></li><li><a href="servico.html#digitalizacao">Digitalização</a></li></ul></div>
+    <div><h4>Contato</h4><ul><li><a href="https://wa.me/5511953914167" target="_blank" rel="noopener">WhatsApp (11) 95391-4167</a></li><li><a href="https://instagram.com/vektor.dev" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://linkedin.com/company/vektor-dev" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    <p class="legal">© 2026 Vektor</p>
   </div>
 </footer>
 
-<script src="main.js"></script>
+<script src="site.js"></script>
+<script src="home.js"></script>
 </body>
 </html>
