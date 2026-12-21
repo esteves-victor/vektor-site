@@ -433,10 +433,10 @@ export function privacidade(opts) {
 
   <h2>Que dados usamos</h2>
   <p><b>Quando você chama no WhatsApp:</b> usamos o que você mesmo envia, como nome, telefone e a sua mensagem, só para responder e preparar o seu orçamento.</p>
-  <p><b>Medição de visitas:</b> se você aceitar os cookies, usamos o Google Analytics para saber quais páginas são visitadas, quais botões são clicados, o tipo de aparelho e a cidade aproximada. Isso nos mostra o que ajuda e o que precisa melhorar no site. Não usamos esses dados para identificar você pelo nome.</p>
+  <p><b>Medição de visitas:</b> usamos o Google Analytics para saber quais páginas são visitadas, quais botões são clicados, o tipo de aparelho e a cidade aproximada. Isso nos mostra o que ajuda e o que precisa melhorar no site. Não usamos esses dados para identificar você pelo nome.</p>
 
   <h2>Cookies</h2>
-  <p>Os cookies do Google Analytics só são gravados depois que você clica em Aceitar. Se recusar, o site funciona do mesmo jeito. Você pode mudar a escolha quando quiser em “Preferências de cookies”, no rodapé.</p>
+  <p>Os cookies do Google Analytics só são gravados depois que você clica em Aceitar. Se recusar, o site funciona do mesmo jeito, e o Google recebe no máximo avisos anônimos de visita, sem cookies e sem nada que identifique o seu aparelho. Você pode mudar a escolha quando quiser em “Preferências de cookies”, no rodapé.</p>
 
   <h2>Com quem compartilhamos</h2>
   <p>Não vendemos nem alugamos dados. Os dados de medição ficam guardados pelo Google, que segue a própria <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener">política de privacidade</a>. As conversas de WhatsApp seguem as regras do WhatsApp.</p>
