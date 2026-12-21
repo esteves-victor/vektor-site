@@ -21,7 +21,7 @@ const fillIcons = (root = document) => root.querySelectorAll('[data-ico]').forEa
 /* Projetos reais. on = no ar ou funcionando; o selo do logo aparece completo só nesses */
 const NOMES = { sites: 'Sites e landing pages', seo: 'SEO e Google', sistemas: 'Sistemas sob medida', integracoes: 'Integrações', digitalizacao: 'Digitalização de documentos', automacao: 'Automação de processos', ia: 'Atendimento com IA' };
 const PROJ = [
-  { n: 'Docker', st: 'No ar', on: true, d: 'Criamos o site e cuidamos do SEO todo mês. A empresa aparece no Google para quem procura o que ela faz, e o site traz clientes novos.', sv: ['sites', 'seo'] },
+  { n: 'Doca Instalações', st: 'No ar', on: true, url: 'https://www.docainstalacoes.com.br/', d: 'Criamos o site e cuidamos do SEO todo mês. A Doca aparece no Google para quem procura o serviço dela, e o site traz clientes novos.', sv: ['sites', 'seo'] },
   { n: 'Automação de laudos', st: 'Funcionando', on: true, d: 'Laudos preenchidos automaticamente com os dados certos, sem ninguém digitar um por um.', sv: ['digitalizacao', 'automacao'] },
   { n: 'Made Brasil', st: 'Em fase final', on: false, d: 'Integração com automação entre os sistemas da empresa, para a informação ir de um lado para o outro sem ninguém digitar de novo.', sv: ['integracoes', 'automacao'] },
   { n: 'Next Waves', st: 'Em desenvolvimento', on: false, d: 'Site novo para apresentar a empresa e transformar visita em contato.', sv: ['sites'] }
@@ -31,7 +31,7 @@ const fillProj = (root = document) => root.querySelectorAll('[data-proj]').forEa
   const lista = el.dataset.proj ? PROJ.filter(p => p.sv.includes(el.dataset.proj)) : PROJ;
   if (!lista.length) { (el.closest('section') || el).remove(); return; }
   el.innerHTML = lista.map(p => `<article class="proj${p.on ? ' on' : ''}">${MARCA}
-    <div class="ph"><h3>${p.n}</h3><span class="st">${p.st}</span></div>
+    <div class="ph"><h3>${p.n}</h3><span class="st">${p.st}</span>${p.url ? `<a class="visit" href="${p.url}" target="_blank" rel="noopener">Ver o site</a>` : ''}</div>
     <div class="pb"><p>${p.d}</p><ul class="tags">${p.sv.map(k => `<li><a href="servico.html#${k}"><i data-ico="${k}"></i>${NOMES[k]}</a></li>`).join('')}</ul></div>
   </article>`).join('');
 });
