@@ -10,7 +10,7 @@ export const SITE = {
   linkedin: 'https://linkedin.com/company/vektor-dev',
   calculadora: 'https://calculadora.vektordev.com.br/',
   /* ID do Google Analytics 4 (G-XXXXXXXXXX). Também pode vir da variável GA_ID na Vercel. */
-  ga: '',
+  ga: 'G-B9G1BMH1EB',
   /* Código de verificação do Google Search Console (só o content da meta tag), se usar esse método */
   gsc: ''
 };
