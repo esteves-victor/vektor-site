@@ -34,7 +34,7 @@ const faixaInsta = local => social('instagram', local, 'igrow', `<span class="ig
       <span class="igh"><b>${SITE.arroba}</b><span>no Instagram</span></span>
       <span class="igb"><span class="igp">Mais projetos, bastidores e novidades da Vektor.</span><span class="btn b-ghost sm">Seguir no Instagram</span></span>`);
 /* Projetos: logo do cliente num quadrado branco (ou a marca da Vektor, se ainda não houver logo) e links de referência */
-const marca = p => p.logo ? `<span class="plogo${p.logoCheio ? ' cheio' : ''}"><img src="${esc(p.logo)}" alt="Logo ${esc(p.n)}" width="64" height="64" loading="lazy" decoding="async"></span>` : SELO;
+const marca = p => p.logo ? `<span class="plogo${p.logoCheio ? ' cheio' : ''}${p.logoEscuro ? ' escuro' : ''}"><img src="${esc(p.logo)}" alt="Logo ${esc(p.n)}" width="64" height="64" loading="lazy" decoding="async"></span>` : SELO;
 const refLinks = p => [
   p.url && `<a href="${esc(p.url)}" target="_blank" rel="noopener" data-projeto="${esc(p.n)}" data-destino="site">Ver o site</a>`,
   p.ig && `<a href="${esc(p.ig)}" target="_blank" rel="noopener" data-projeto="${esc(p.n)}" data-destino="instagram">${ico('instagram')}Ver no Instagram</a>`
