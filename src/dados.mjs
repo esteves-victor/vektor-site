@@ -66,9 +66,10 @@ export const META = {
 /* Projetos reais. on = no ar ou funcionando (o selo do logo aparece completo) */
 export const PROJETOS = [
   { n: 'Doca Instalações', st: 'No ar', on: true, url: 'https://www.docainstalacoes.com.br/', d: 'Criamos o site e cuidamos do SEO todo mês. A Doca aparece no Google para quem procura o serviço dela, e o site traz clientes novos.', sv: ['sites', 'seo'] },
+  { n: 'Concreto M.E Mix', st: 'No ar', on: true, logo: '/clientes/concreto-memix.webp', url: 'https://www.concretomemix.com.br/', d: 'Concreteira com 24 anos de mercado em Osasco e região. Fizemos o site novo, com os serviços explicados e o pedido de orçamento chegando direto no WhatsApp.', sv: ['sites'] },
   { n: 'Automação de laudos', st: 'Funcionando', on: true, d: 'Laudos preenchidos automaticamente com os dados certos, sem ninguém digitar um por um.', sv: ['digitalizacao', 'automacao'] },
-  { n: 'Made Brasil', st: 'Em fase final', on: false, d: 'Integração com automação entre os sistemas da empresa, para a informação ir de um lado para o outro sem ninguém digitar de novo.', sv: ['integracoes', 'automacao'] },
-  { n: 'Next Waves', st: 'Em desenvolvimento', on: false, d: 'Site novo para apresentar a empresa e transformar visita em contato.', sv: ['sites'] }
+  { n: 'Made in Brasil', st: 'Em fase final', on: false, logo: '/clientes/made-in-brasil.webp', logoCheio: true, ig: 'https://www.instagram.com/ingles_madeinbrasil/', d: 'Escola de inglês. Estamos ligando os sistemas da escola com automação, para a informação ir de um lado para o outro sem ninguém digitar de novo.', sv: ['integracoes', 'automacao'] },
+  { n: 'Next Waves Engenharia', st: 'Em desenvolvimento', on: false, logo: '/clientes/next-waves.svg', ig: 'https://www.instagram.com/next_waves_engenharia/', d: 'Empresa de engenharia. Estamos fazendo o site novo para apresentar os serviços e transformar visita em contato.', sv: ['sites'] }
 ];
 
 /* Páginas de serviço */

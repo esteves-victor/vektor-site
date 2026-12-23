@@ -33,8 +33,14 @@ const ROTA = (dev, fimTitulo, fim, fimTxt) => `<div class="route">
 const faixaInsta = local => social('instagram', local, 'igrow', `<span class="igm">${ico('instagram')}</span>
       <span class="igh"><b>${SITE.arroba}</b><span>no Instagram</span></span>
       <span class="igb"><span class="igp">Mais projetos, bastidores e novidades da Vektor.</span><span class="btn b-ghost sm">Seguir no Instagram</span></span>`);
-const projetos = (lista, local) => lista.map((p, i) => `<article class="proj${p.on ? ' on' : ''}">${SELO}
-      <div class="ph"><h3>${esc(p.n)}</h3><span class="st">${esc(p.st)}</span>${p.url ? `<a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener" data-projeto="${esc(p.n)}">Ver o site</a>` : ''}</div>
+/* Projetos: logo do cliente num quadrado branco (ou a marca da Vektor, se ainda não houver logo) e links de referência */
+const marca = p => p.logo ? `<span class="plogo${p.logoCheio ? ' cheio' : ''}"><img src="${esc(p.logo)}" alt="Logo ${esc(p.n)}" width="64" height="64" loading="lazy" decoding="async"></span>` : SELO;
+const refLinks = p => [
+  p.url && `<a href="${esc(p.url)}" target="_blank" rel="noopener" data-projeto="${esc(p.n)}" data-destino="site">Ver o site</a>`,
+  p.ig && `<a href="${esc(p.ig)}" target="_blank" rel="noopener" data-projeto="${esc(p.n)}" data-destino="instagram">${ico('instagram')}Ver no Instagram</a>`
+].filter(Boolean).join('');
+const projetos = (lista, local) => lista.map((p, i) => `<article class="proj${p.on ? ' on' : ''}">${marca(p)}
+      <div class="ph"><h3>${esc(p.n)}</h3><span class="st">${esc(p.st)}</span>${refLinks(p) ? `<div class="plinks">${refLinks(p)}</div>` : ''}</div>
       <div class="pb"><p>${esc(p.d)}</p><ul class="tags">${p.sv.map(k => `<li>${svcLink(k, local, '', `<i>${ico(k)}</i>${esc(S[k].nome)}`)}</li>`).join('')}</ul></div>
     </article>`).join('\n    ');
 
