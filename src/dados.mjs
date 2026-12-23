@@ -7,6 +7,7 @@ export const SITE = {
   waTexto: '(11) 95391-4167',
   waTel: '+55 11 95391-4167',
   instagram: 'https://www.instagram.com/vektordev/',
+  arroba: '@vektordev',
   linkedin: 'https://linkedin.com/company/vektor-dev',
   calculadora: 'https://calculadora.vektordev.com.br/',
   /* ID do Google Analytics 4 (G-XXXXXXXXXX). Também pode vir da variável GA_ID na Vercel. */
@@ -16,6 +17,8 @@ export const SITE = {
 };
 
 export const ICONS = {
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle class="pt" cx="17.3" cy="6.7" r="1.2"/>',
+  linkedin: '<rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V16.5M8 7.5v.01M11.5 16.5v-6M11.5 13.2c0-1.7 1-2.8 2.4-2.8s2.3 1 2.3 2.8v3.3"/>',
   sites: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 13h7M7 16h4"/>',
   seo: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.8 12.2l2-2 1.6 1.4 2.3-2.8"/>',
   busca: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',

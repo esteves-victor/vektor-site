@@ -7,7 +7,7 @@ const SERVICO = corpo.dataset.servico;
 /* ---------- Medição ----------
    Cada evento vai para o Google Analytics com a página e, nas páginas de serviço, o serviço.
    Eventos: whatsapp_click, servico_click, projeto_site_click, calculadora_click, faq_open,
-   menu_click, link_externo, secao_vista, diagrama_passo. */
+   menu_click, instagram_click, linkedin_click, link_externo, secao_vista, diagrama_passo. */
 const ev = (nome, dados = {}) => {
   if (typeof gtag !== 'function') return;
   gtag('event', nome, { pagina_tipo: PAGINA, ...(SERVICO ? { servico_pagina: SERVICO } : {}), ...dados });
@@ -25,6 +25,8 @@ document.addEventListener('click', e => {
     ev('servico_click', { servico: el.dataset.svc, local });
   } else if (el.dataset.projeto) {
     ev('projeto_site_click', { projeto: el.dataset.projeto });
+  } else if (el.dataset.social) {
+    ev(el.dataset.social + '_click', { local });
   } else if (el.href && el.href.includes('calculadora.')) {
     ev('calculadora_click', { local });
   } else if (el.closest('#menu')) {

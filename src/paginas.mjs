@@ -10,6 +10,7 @@ const waHref = msg => `https://wa.me/${SITE.wa}?text=${encodeURIComponent(msg)}`
 /* Todo link de WhatsApp diz de onde veio (data-local), para a medição */
 const wa = (msg, local, cls, rotulo, extra = '') =>
   `<a class="${cls}" href="${esc(waHref(msg))}" target="_blank" rel="noopener" data-wa data-local="${local}"${extra}>${rotulo}</a>`;
+const social = (rede, local, cls, conteudo, extra = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(SITE[rede])}" target="_blank" rel="noopener" data-social="${rede}" data-local="${local}"${extra}>${conteudo}</a>`;
 const svcLink = (k, local, cls, conteudo) => `<a${cls ? ` class="${cls}"` : ''} href="/servicos/${k}" data-svc="${k}" data-local="${local}">${conteudo}</a>`;
 const minusc = n => /^[A-Z][a-zà-ú]/.test(n) ? n.charAt(0).toLowerCase() + n.slice(1) : n;
 
@@ -29,6 +30,9 @@ const ROTA = (dev, fimTitulo, fim, fimTxt) => `<div class="route">
       </ol>
     </div>`;
 
+const faixaInsta = local => social('instagram', local, 'igrow', `<span class="igm">${ico('instagram')}</span>
+      <span class="igh"><b>${SITE.arroba}</b><span>no Instagram</span></span>
+      <span class="igb"><span class="igp">Mais projetos, bastidores e novidades da Vektor.</span><span class="btn b-ghost sm">Seguir no Instagram</span></span>`);
 const projetos = (lista, local) => lista.map((p, i) => `<article class="proj${p.on ? ' on' : ''}">${SELO}
       <div class="ph"><h3>${esc(p.n)}</h3><span class="st">${esc(p.st)}</span>${p.url ? `<a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener" data-projeto="${esc(p.n)}">Ver o site</a>` : ''}</div>
       <div class="pb"><p>${esc(p.d)}</p><ul class="tags">${p.sv.map(k => `<li>${svcLink(k, local, '', `<i>${ico(k)}</i>${esc(S[k].nome)}`)}</li>`).join('')}</ul></div>
@@ -97,6 +101,7 @@ ${ga ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(ga)
       <a href="${ancora('#perguntas')}">Perguntas</a>
       <a href="#contato">Contato</a>
     </nav>
+    ${social('instagram', 'menu', 'nav-ig', ico('instagram'), ` aria-label="Instagram da Vektor, ${SITE.arroba}" title="${SITE.arroba} no Instagram"`)}
     ${wa(waMsg, 'menu', 'btn b-blue sm', 'Pedir orçamento')}
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
@@ -113,7 +118,7 @@ ${corpo}
       <p>Sites, SEO, sistemas e automações para pequenas e médias empresas. São Paulo, SP.</p>
     </div>
     <div><h2>Serviços</h2><ul>${ORDEM.map(k => `<li>${svcLink(k, 'rodape', '', esc(S[k].nome))}</li>`).join('')}</ul></div>
-    <div><h2>Contato</h2><ul><li>${wa(waMsg, 'rodape', '', `WhatsApp <span class="nw">${SITE.waTexto}</span>`)}</li><li><a href="${SITE.instagram}" target="_blank" rel="noopener" data-local="rodape">Instagram</a></li><li><a href="${SITE.linkedin}" target="_blank" rel="noopener" data-local="rodape">LinkedIn</a></li></ul></div>
+    <div><h2>Contato</h2><ul class="ct"><li>${wa(waMsg, 'rodape', '', `${WA_ICO}<span><span class="nw">${SITE.waTexto}</span><small>WhatsApp</small></span>`)}</li><li>${social('instagram', 'rodape', '', `${ico('instagram')}<span>${SITE.arroba}<small>Instagram</small></span>`)}</li><li>${social('linkedin', 'rodape', '', `${ico('linkedin')}<span>Vektor<small>LinkedIn</small></span>`)}</li></ul></div>
     <p class="legal">© ${new Date().getFullYear()} Vektor · <a href="/privacidade">Privacidade</a>${ga ? ' · <button type="button" class="linkbtn" data-cookies>Preferências de cookies</button>' : ''}</p>
   </div>
 </footer>
@@ -252,6 +257,7 @@ ${NODES.map(n => `          <g class="nd" data-s="${n.s}"><g class="pl"><rect cl
     <div class="projs" data-go>
     ${projetos(PROJETOS, 'projetos')}
     </div>
+    ${faixaInsta('projetos')}
   </div>
 </section>
 
@@ -358,6 +364,7 @@ ${proj.length ? `
   <div class="projs" data-go style="margin-top:40px">
     ${projetos(proj, 'projetos')}
   </div>
+  ${faixaInsta('projetos')}
 </div></section>
 ` : ''}${s.extras ? `
 <section class="band" data-secao="extras"><div class="in">
