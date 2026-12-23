@@ -6,7 +6,7 @@ export const SITE = {
   wa: '5511953914167',
   waTexto: '(11) 95391-4167',
   waTel: '+55 11 95391-4167',
-  instagram: 'https://instagram.com/vektor.dev',
+  instagram: 'https://www.instagram.com/vektordev/',
   linkedin: 'https://linkedin.com/company/vektor-dev',
   calculadora: 'https://calculadora.vektordev.com.br/',
   /* ID do Google Analytics 4 (G-XXXXXXXXXX). Também pode vir da variável GA_ID na Vercel. */
